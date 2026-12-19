@@ -4,7 +4,7 @@ import sys
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
-base = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://127.0.0.1:8080"
+base = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://127.0.0.1:18080"
 with urlopen(base, timeout=10) as response:
     assert b"<title>Garden Tile</title>" in response.read()
 print("Frontend OK")

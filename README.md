@@ -1,8 +1,12 @@
-# Garden Tile
+# Garden Tile · OCI edition
+
+See [OCI ARM64 setup and checks](docs/OCI-ARM64.md). Use this copy from its own directory. Its development project is `garden-tile-oci` and its default gateway port is 18080.
 
 Garden Tile is a planned web app for gardeners who want to learn from neighbours, care for their plants and share what they grow.
 
 **Project status — Local development.** Accounts, communities, posts, feeds, private gardens, nearby searches, marketplace listings and events are available.
+
+For an internet-facing installation, follow the [production setup guide](docs/Production.md). The default Compose configuration uses local development credentials and HTTP.
 
 ## Plant Doctor
 
@@ -112,7 +116,7 @@ GET `/api/core/community/` returns the active profile's community view. POST to 
 
 ## Accounts
 
-Open [Personal](http://localhost:8080/login), [Business](http://localhost:8080/business/login) or [Organisation](http://localhost:8080/organisation/login). Register once, then use **Add a profile** to use the same credentials across portals. A portal requires a matching profile. Each person can own one personal profile and multiple business or organisation profiles.
+Open [Personal](http://localhost:18080/login), [Business](http://localhost:18080/business/login) or [Organisation](http://localhost:18080/organisation/login). Register once, then use **Add a profile** to use the same credentials across portals. A portal requires a matching profile. Each person can own one personal profile and multiple business or organisation profiles.
 
 Owners can rename their active profile and grant or remove access for registered staff on non-personal profiles. Staff can switch into the assigned profile. Access does not include owner controls. For development, use test addresses only. Email verification, recovery and downstream service tokens are pending.
 
@@ -130,7 +134,7 @@ docker compose up --build --wait
 docker compose ps
 ```
 
-Open [Garden Tile](http://localhost:8080) and select a service. Each Django health check confirms that the database connection uses the expected schema. The two FastAPI checks run inside Compose. Use `docker compose logs --tail 60` for troubleshooting and `docker compose down` to stop while retaining data.
+Open [Garden Tile](http://localhost:18080) and select a service. Each Django health check confirms that the database connection uses the expected schema. The two FastAPI checks run inside Compose. Use `docker compose logs --tail 60` for troubleshooting and `docker compose down` to stop while retaining data.
 
 Only Nginx publishes a host port. Copy `.env.example` to `.env` to change GARDEN_PORT before startup. Database credentials and signing keys are for local development only. PostgreSQL applies the schema setup only when the database volume is first created.
 
