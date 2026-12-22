@@ -4,6 +4,32 @@ Garden Tile helps gardeners choose plants, keep private photo journals, share po
 
 [ARM64 setup](docs/OCI-ARM64.md) · [Developer handbook](docs/Garden-Tile-Developer-Handbook.md) · [Source index](docs/Developer-Source-Index.md) · [Production guide](docs/Production.md)
 
+## Explore a populated demo
+
+Start Docker with Linux containers and run this from the OCI checkout with Python 3.10+ and Docker Compose 2.24.4 or newer. The first build needs internet access. No API key is required.
+
+```sh
+python demo.py
+```
+
+The launcher selects the base Compose file explicitly and builds for the host, including ARM64 on Ampere. For ARM64 emulation on x86 Docker Desktop, use `python demo.py --emulated` and `python demo.py stop --emulated`. On a remote host, forward port 18081 over SSH and keep the demo private.
+
+Wait for the sign-in instructions, then open the [gardener demo](http://127.0.0.1:18081/login). The first run creates an isolated project called `garden-tile-oci-demo` with three communities, eight posts, nine journal entries, eleven listings and four upcoming events in a fictional Pune neighbourhood.
+
+Use **Balcony!2026** for these local demo accounts. Keep this sandbox on your machine and use only fictional data. Live Plant Doctor calls are disabled.
+
+| Sign-in | Email | Try this |
+| --- | --- | --- |
+| [Gardener](http://127.0.0.1:18081/login) | demo@example.com | Open Cherry tomato in My Garden, compare group posts, browse the nearby nurseries and join a workshop. |
+| [Nursery](http://127.0.0.1:18081/business/login) | nursery@example.com | View the three Fern Lane products and change availability. |
+| [Organiser](http://127.0.0.1:18081/organisation/login) | events@example.com | Open the herb workshop to see the guest list and event poster. |
+
+Sign out between accounts. Use a separate browser profile if you already use Garden Tile on the same hostname because cookies can span ports. The demo uses port 18081 and its own database, cache and photos. It requires enough Docker memory for a separate stack.
+
+Run `python demo.py stop` to stop the demo while keeping changes. Run `python demo.py` again to resume. An existing populated demo is left alone. If setup was interrupted or you want fresh dates, first confirm the demo contains nothing to keep. **This deletes all data in the demo project** including edits. Run `docker compose -p garden-tile-oci-demo -f compose.yaml down --volumes`, then `python demo.py`.
+
+With Playwright and Edge installed, run `node tests/demo-e2e.cjs` against a freshly populated demo to verify both layouts and the three sign-ins.
+
 ## Choose a development setup
 
 Use Docker with Linux containers, Docker Compose 2.24.4 or newer and Python 3. Run commands from this checkout. The development project is `garden-tile-oci`. Keep the default gateway on loopback at port **18080**. Use an SSH tunnel to access a remote development instance.

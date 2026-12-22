@@ -1,0 +1,5 @@
+# Use the same Redis tag as local emulation, separate from the ARM development tag.
+services:
+  redis:
+    image: redis:7-alpine
+    platform: ${DOCKER_DEFAULT_PLATFORM:-linux/amd64}
